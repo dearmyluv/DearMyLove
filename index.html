@@ -59,6 +59,19 @@
   .que.letter .qstage canvas{cursor:pointer}
   .que.letter:not(.revealed) .qstage{box-shadow:none;overflow:visible}
   .que.land .qstage{height:auto;width:min(calc(100vw - 28px),calc(70vh*840/540),940px);aspect-ratio:840/540}
+  .lq{display:flex;align-items:center;justify-content:center;gap:18px;min-height:52px;position:relative;z-index:4;user-select:none;-webkit-user-select:none}
+  .lq[hidden],.que:not(.letter) .lq,.que.revealed .lq{display:none}
+  .lq .lqt{display:flex;align-items:center;justify-content:space-between;background:#f7a3be;border-bottom:3px solid #d9456a;padding:4px 8px;font-weight:700;font-size:12px;letter-spacing:2px}
+  .lq .lqt i{display:inline-block;width:11px;height:11px;border:2px solid #b8325a;background:#ffe3ec;margin-left:4px}
+  .lq .lqh{background:#ffdbe7;border-bottom:3px solid #d9456a;font-size:11px;color:#e0214f;letter-spacing:6px;padding:2px 0}
+  .lq .lqb_unused{padding:12px 10px 14px;background-color:#ffb9cf;background-image:linear-gradient(90deg,rgba(255,255,255,.38) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.38) 50%,transparent 50%);background-size:14px 14px}
+  .lq p{margin:0 0 12px;font-size:15px;font-weight:700;line-height:1.35;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .lq .lqr{display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px}
+  .lq button{box-shadow:0 4px 0 #b8325a,0 8px 22px rgba(0,0,0,.4);font:700 17px "Courier New",ui-monospace,monospace;cursor:pointer;color:#d6214f;background:#fff5f8;border:3px solid #d9456a;border-radius:6px;box-shadow:0 4px 0 #b8325a;padding:8px 18px;transition:transform .18s ease}
+  .lq button#lqno{font-size:13px;padding:7px 13px;position:relative;z-index:6}
+  .lq button:active{box-shadow:0 1px 0 #b8325a}
+  .lfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .que:not(.letter) .lfx{display:none}
   .qstage canvas,.qstage img{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:auto;touch-action:auto;-webkit-user-select:none;user-select:none}
   .qstage img[hidden]{display:none}
   .qmsg{margin:0;min-height:1.3em;font-size:15px;color:var(--dim);text-align:center;max-width:430px}
@@ -104,7 +117,9 @@
 <div class="que" id="que" hidden role="dialog" aria-modal="true" aria-label="Quẻ bói tình yêu" aria-hidden="true">
   <button class="qx" id="qx" aria-label="Đóng">&times;</button>
   <div class="qstage"><canvas id="quec" width="1080" height="1680"></canvas><img id="queimg" alt="Thiệp của Be và Tý" hidden></div>
+  <canvas class="lfx" id="lfx"></canvas>
   <p class="qmsg" id="qmsg" aria-live="polite"></p>
+  <div class="lq" id="lq" hidden><button id="lqyes">YES</button><button id="lqno">NO</button></div>
   <div class="qbtns"><button id="qsave">Lưu vào album</button><button id="qagain">Bói quẻ khác</button></div>
 </div>
 
@@ -120,7 +135,7 @@
    Mỗi dòng là một ngôi sao:  mã ngôn ngữ | câu nói
    (mã ngôn ngữ: vi = tiếng Việt, en = Anh, fr = Pháp, ja = Nhật, ko = Hàn, zh-Hans = Trung...)
    Thêm một dòng là thêm một ngôi sao, xóa một dòng là bớt một ngôi sao.
-   Đừng dùng dấu | hay dấu ` bên trong câu nói.
+   Đừng dùng dấu | hay dấu huyền ngược (phím nằm cạnh số 1) bên trong câu nói.
    ===================================================================== */
 
 /* 1) TRONG TRÁI TIM: lời tỏ tình.
