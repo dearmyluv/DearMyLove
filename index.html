@@ -1274,7 +1274,7 @@ function nextPhoto(){
     for(var i=photoBag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=photoBag[i];photoBag[i]=photoBag[j];photoBag[j]=t;}}
   return photoBag.pop();
 }
-var PH_IN=0.55,PH_OUT=3.5;
+var PH_IN=0.55,PH_OUT=1.8;
 function bloomImage(cx,cy,size){
   var ph=nextPhoto(),u=fwScale(),i,j,parts=[],sp=[];
   size=Math.min(size,340);
